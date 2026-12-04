@@ -92,6 +92,7 @@ const ERROR_KEYS: Record<string, StringKey> = {
   booked_soon: 'bookedSoonError',
   last_player: 'lastPlayerError',
   desktop_update_required: 'desktopUpdateRequiredError',
+  recording_unavailable: 'recordingUnavailableError',
 }
 
 // A commit action pending the player's explicit confirmation -- check-in,
