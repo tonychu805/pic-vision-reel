@@ -33,6 +33,9 @@ export type ShareReel = {
   created_at: string
   part_index: number | null
   score: number | string | null
+  // Session time of the clip (console migration 20261205130000 adds clip_start_sec); before it, ranking uses raw scores.
+  part_offset_sec?: number | null
+  clip_start_sec?: number | null
   badge?: string | null
   // When the rally's play began ("20:14"); null when unknown.
   play_time?: string | null

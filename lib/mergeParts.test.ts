@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { mergeParts, MAX_RALLIES } from './mergeParts'
+import { EARLY_SEC, mergeParts, MAX_RALLIES, rankOf } from './mergeParts'
 
 type R = { id: string; kind: string; rally_rank: number | null; part_index: number | null; score?: number | string | null; badge?: string | null }
 const rally = (part: number, rank: number): R => ({ id: `p${part}r${rank}`, kind: 'rally', rally_rank: rank, part_index: part })
@@ -95,4 +95,14 @@ test('badges across parts are all shown, the rest by score across parts', () => 
     badgedRally(2, 1, 30, 'Quick Hands'), badgedRally(2, 2, 70, null), other(2, 'burst'), other(2, 'full'),
   ]
   assert.deepEqual(mergeParts(reels).map((r) => r.id), ['p1r1', 'p2r1', 'p1r2', 'p2r2'])
+})
+
+test('early in the session a clip needs a higher score to make the page', () => {
+  const at = (id: string, part: number, t: number, score: number) =>
+    ({ id, kind: 'rally', rally_rank: 1, part_index: part, score, part_offset_sec: 0, clip_start_sec: t })
+  const late = Array.from({ length: 10 }, (_, i) => at(`late${i}`, 2, EARLY_SEC + 60 * i, 75))
+  assert.equal(mergeParts([at('early', 1, 0, 90), ...late]).some((r) => r.id === 'early'), false, 'a 90 at the first second ranks as 63')
+  assert.equal(mergeParts([at('later', 1, EARLY_SEC, 90), ...late])[0].id, 'later', 'the same 90 after 25 minutes leads')
+  assert.equal(rankOf(at('half', 1, EARLY_SEC / 2, 100)), 85)
+  assert.equal(rankOf({ kind: 'rally', rally_rank: 1, part_index: 1, score: 80 }), 80, 'no session time: raw score')
 })

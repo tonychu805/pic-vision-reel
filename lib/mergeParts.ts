@@ -29,11 +29,27 @@ export type PartReel = {
   part_index: number | null
   score?: number | string | null
   badge?: string | null
+  part_offset_sec?: number | null
+  clip_start_sec?: number | null
 }
 
 const scoreOf = (r: PartReel) => (r.score === null || r.score === undefined || r.score === '' ? NaN : Number(r.score))
 
 export const MAX_RALLIES = 10
+
+// Early-session down-weight (warm-ups happen at the start of a session): a
+// clip ranks by its score x EARLY_WEIGHT at the session's first second,
+// rising linearly to x1 at EARLY_SEC. Session time = part_offset_sec +
+// clip_start_sec; a clip without both ranks by its raw score. The console's
+// lib/deliveredClips.ts uses the same rule: change both together.
+export const EARLY_WEIGHT = 0.7
+export const EARLY_SEC = 25 * 60
+
+export function rankOf(r: PartReel): number {
+  const t = Number(r.part_offset_sec ?? NaN) + Number(r.clip_start_sec ?? NaN)
+  const w = Number.isFinite(t) ? EARLY_WEIGHT + (1 - EARLY_WEIGHT) * Math.min(Math.max(t, 0) / EARLY_SEC, 1) : 1
+  return scoreOf(r) * w
+}
 
 export function mergeParts<T extends PartReel>(reels: T[]): T[] {
   const parts = [...new Set(reels.map((r) => r.part_index).filter((p): p is number => p !== null))].sort((a, b) => a - b)
@@ -47,7 +63,7 @@ export function mergeParts<T extends PartReel>(reels: T[]): T[] {
   const partRallies = parts.length ? allRallies.filter((r) => r.part_index !== null) : allRallies
   const scored = partRallies.length > 0 && partRallies.every((r) => Number.isFinite(scoreOf(r)))
   const order = scored
-    ? (a: T, b: T) => scoreOf(b) - scoreOf(a) || (a.part_index ?? 0) - (b.part_index ?? 0)
+    ? (a: T, b: T) => rankOf(b) - rankOf(a) || (a.part_index ?? 0) - (b.part_index ?? 0)
     : (a: T, b: T) => (a.rally_rank ?? 99) - (b.rally_rank ?? 99) || (a.part_index ?? 0) - (b.part_index ?? 0)
   const badged = partRallies.filter((r) => r.badge).sort(order)
   const rest = partRallies.filter((r) => !r.badge).sort(order)
