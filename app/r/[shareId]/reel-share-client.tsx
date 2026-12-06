@@ -1,6 +1,7 @@
 'use client'
 
 import Wordmark from '@/components/wordmark'
+import LegalLinks from '@/components/legal-links'
 import { useCanGoBack } from '@/lib/useCanGoBack'
 import { BRAND_ICONS, type BrandIcon } from './brandIcons'
 import Script from 'next/script'
@@ -551,6 +552,7 @@ export default function ReelShareClient({
         <footer className="powered-by">
           <span>{t(lang, 'poweredBy')}</span>
           <Wordmark tone="night" size="sm" ball={false} />
+          <LegalLinks lang={lang} />
         </footer>
       </div>
 
