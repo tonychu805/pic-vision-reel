@@ -8,6 +8,7 @@ import { clip, type Addresses, type FeedClip, type FeedReel } from '@/lib/vertic
 import { fetchVideoBlob } from '@/lib/videoDownload'
 import { openedFromShare, recordActivity, sharedLink, viewThreshold, type ActivityKind } from '@/lib/activity'
 import Wordmark from '@/components/wordmark'
+import LegalLinks from '@/components/legal-links'
 import { useCanGoBack } from '@/lib/useCanGoBack'
 import s from './vertical.module.css'
 import { BRAND_ICONS, type BrandIcon } from './brandIcons'
@@ -575,6 +576,7 @@ export default function VerticalShareClient({ shareId, reels, addresses: initial
               </div>
             )}
             <div className={s.foot}><span>{t(lang, 'poweredBy')}</span><Wordmark tone="night" size="sm" ball={false} /></div>
+            <LegalLinks lang={lang} className={s.legal} />
           </div>
         </div>
       )}

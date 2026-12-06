@@ -133,7 +133,9 @@ h2 { margin:0; }
 .wordmark--night .wordmark-ball-body { fill:var(--ball); }
 .wordmark--night .wordmark-ball-hole { fill:var(--night); }
 
-.powered-by { display:flex; align-items:center; gap:8px; margin-top:auto; padding-top:18px; border-top:1px solid var(--divider); color:var(--muted); font-size:12px; }
+.powered-by { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:auto; padding-top:18px; border-top:1px solid var(--divider); color:var(--muted); font-size:12px; }
+.legal-links { flex-basis:100%; display:flex; flex-wrap:wrap; gap:4px 14px; }
+.legal-links a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
 
 /* ---------- Buttons ---------- */
 .btn { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:0 18px; border:0; border-radius:8px; font-size:15px; font-weight:700; line-height:1.2; text-align:center; text-decoration:none; cursor:pointer; transition:background .12s ease, box-shadow .12s ease; }
