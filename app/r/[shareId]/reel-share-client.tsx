@@ -553,6 +553,9 @@ export default function ReelShareClient({
           <span>{t(lang, 'poweredBy')}</span>
           <Wordmark tone="night" size="sm" ball={false} />
           <LegalLinks lang={lang} />
+          <button type="button" className="feedback-link" data-tally-open={TALLY_FORM_ID}>
+            {t(lang, 'feedback')}
+          </button>
         </footer>
       </div>
 
@@ -564,15 +567,6 @@ export default function ReelShareClient({
           video blob (prefetched eagerly on mount, see the header comment).
           A tap that lands before that finishes did nothing, silently. */}
       <Script src="https://tally.so/widgets/embed.js" strategy="afterInteractive" />
-      <button
-        type="button"
-        className="feedback-fab"
-        data-tally-open={TALLY_FORM_ID}
-        data-tally-emoji-text="👋"
-        data-tally-emoji-animation="wave"
-      >
-        {t(lang, 'feedback')}
-      </button>
     </main>
   )
 }
@@ -580,8 +574,8 @@ export default function ReelShareClient({
 function ShareTile({ label, icon, busy, onClick }: { label: string; icon: BrandIcon; strong?: boolean; busy: boolean; onClick: () => void }) {
   return (
     <button type="button" className="share-tile" onClick={onClick}>
-      <span className="share-tile-icon" style={{ background: icon.hex }} aria-hidden="true">
-        {busy ? <span className="tile-spinner" /> : <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d={icon.path} /></svg>}
+      <span className="share-tile-icon" aria-hidden="true">
+        {busy ? <span className="tile-spinner" /> : <svg width="28" height="28" viewBox="0 0 24 24" fill={icon.hex === '#000000' ? 'currentColor' : icon.hex}><path d={icon.path} /></svg>}
       </span>
       <span>{label}</span>
     </button>
