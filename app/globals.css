@@ -111,6 +111,10 @@ h2 { margin:0; }
 .venue-plate img { height:28px; width:auto; max-width:168px; object-fit:contain; display:block; }
 
 /* EN / 中文 */
+/* Wide page -> vertical page, the mirror of the vertical page's 橫式觀看 chip. */
+.view-switch { margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:0 10px; border-radius:8px; background:var(--paper-2); color:var(--text); font-size:13px; font-weight:600; white-space:nowrap; text-decoration:none; }
+.theme-night .view-switch { background:rgba(243,241,233,.08); color:var(--on-night); }
+.view-switch + .lang-switch { margin-left:0; }
 .lang-switch { margin-left:auto; flex:none; display:flex; padding:3px; border-radius:8px; background:var(--paper-2); }
 .theme-night .lang-switch { background:rgba(243,241,233,.08); }
 /* white-space:nowrap is load-bearing: under space pressure the browser

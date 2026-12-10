@@ -9,7 +9,7 @@ import type { ShareReel } from './load'
 // only for a share with no 9:16 crops, and at /r/<id>/wide for the rest.
 // countOpen: this is the page the link opened (no 9:16 crops yet), not the
 // /wide page reached from the vertical one, which already counted the open.
-export default async function WideView({ shareId, reels, addresses, countOpen = false }: { shareId: string; reels: ShareReel[]; addresses: VideoAddresses; countOpen?: boolean }) {
+export default async function WideView({ shareId, reels, addresses, countOpen = false, verticalHref = null }: { shareId: string; reels: ShareReel[]; addresses: VideoAddresses; countOpen?: boolean; verticalHref?: string | null }) {
   const slides = reels
     .filter((r) => addresses.videos[r.id])
     .map((r) => ({
@@ -43,6 +43,7 @@ export default async function WideView({ shareId, reels, addresses, countOpen = 
       <ReelShareClient
         shareId={shareId}
         countOpen={countOpen}
+        verticalHref={verticalHref}
         slides={slides}
         addressesExpireAt={addresses.expiresAt}
         videosEndpoint={videosEndpoint(shareId)}

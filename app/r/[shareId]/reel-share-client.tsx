@@ -113,6 +113,7 @@ function kindLabel(slide: Slide, lang: Lang): string {
 export default function ReelShareClient({
   shareId,
   countOpen = false,
+  verticalHref = null,
   slides,
   addressesExpireAt,
   videosEndpoint,
@@ -125,6 +126,8 @@ export default function ReelShareClient({
 }: {
   shareId: string
   countOpen?: boolean
+  // The vertical (9:16) page for this share, when the session has crops.
+  verticalHref?: string | null
   slides: Slide[]
   addressesExpireAt: string
   videosEndpoint: string
@@ -434,6 +437,12 @@ export default function ReelShareClient({
             <div className="venue-mark" aria-hidden="true">{venueName.charAt(0).toUpperCase()}</div>
           )}
           <span>{venueName}</span>
+          {verticalHref && (
+            <a className="view-switch" href={verticalHref}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2" /></svg>
+              {t(lang, 'vVerticalView')}
+            </a>
+          )}
           <LangSwitch lang={lang} />
         </header>
 
