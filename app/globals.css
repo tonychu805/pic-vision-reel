@@ -111,10 +111,6 @@ h2 { margin:0; }
 .venue-plate img { height:28px; width:auto; max-width:168px; object-fit:contain; display:block; }
 
 /* EN / 中文 */
-/* Wide page -> vertical page, the mirror of the vertical page's 橫式觀看 chip. */
-.view-switch { margin-left:auto; flex:none; display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:0 10px; border-radius:8px; background:var(--paper-2); color:var(--text); font-size:13px; font-weight:600; white-space:nowrap; text-decoration:none; }
-.theme-night .view-switch { background:rgba(243,241,233,.08); color:var(--on-night); }
-.view-switch + .lang-switch { margin-left:0; }
 .lang-switch { margin-left:auto; flex:none; display:flex; padding:3px; border-radius:8px; background:var(--paper-2); }
 .theme-night .lang-switch { background:rgba(243,241,233,.08); }
 /* white-space:nowrap is load-bearing: under space pressure the browser
@@ -322,7 +318,11 @@ a.calendar-slot:hover .play-tile { background:var(--court-deep); }
 
 /* ---------- Wide page (reel-share-client.tsx), night ---------- */
 .reel-wide .share-shell { gap:24px; }
-.video-carousel-wrap { display:flex; flex-direction:column; gap:12px; }
+.video-carousel-wrap { position:relative; display:flex; flex-direction:column; gap:12px; }
+/* Wide page -> vertical page, on the video's top-right corner opposite the
+   clip badge: the mirror of the vertical page's 橫式觀看 chip. Not in the
+   header, which has no room for it next to a long venue name. */
+.view-switch { position:absolute; top:8px; right:8px; z-index:2; display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 10px; border-radius:8px; background:rgba(10,15,12,.55); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:inset 0 0 0 1px rgba(243,241,233,.16); color:#f3f1e9; font-size:12px; font-weight:600; white-space:nowrap; text-decoration:none; }
 .video-carousel { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; border-radius:10px; background:#000; }
 .video-carousel::-webkit-scrollbar { display:none; }
 .video-slide { position:relative; flex:0 0 100%; scroll-snap-align:center; scroll-snap-stop:always; aspect-ratio:16/9; overflow:hidden; background:#000; }

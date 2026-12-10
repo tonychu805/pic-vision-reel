@@ -437,16 +437,16 @@ export default function ReelShareClient({
             <div className="venue-mark" aria-hidden="true">{venueName.charAt(0).toUpperCase()}</div>
           )}
           <span>{venueName}</span>
-          {verticalHref && (
-            <a className="view-switch" href={verticalHref}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2" /></svg>
-              {t(lang, 'vVerticalView')}
-            </a>
-          )}
           <LangSwitch lang={lang} />
         </header>
 
         <section className="video-carousel-wrap" aria-label={t(lang, 'videoPreview')}>
+          {verticalHref && (
+            <a className="view-switch" href={verticalHref}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2" /></svg>
+              {t(lang, 'vVerticalView')}
+            </a>
+          )}
           <div className="video-carousel" ref={scrollRef}>
             {slides.map((slide, i) => (
               <div
