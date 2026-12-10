@@ -75,7 +75,8 @@ the reels feed has its own module, `app/r/[shareId]/vertical.module.css`.
 Archivo throughout, CJK falling back to PingFang TC / Noto Sans TC.
 Display 28-34px / 800 / condensed. Body 16px. Labels 13px / 700. Section
 labels on daylight pages are 13px / 800 / uppercase with 0.06em tracking
-(Latin only; CJK is unaffected). Inputs stay at 16px or larger (iOS Safari
+in English; in Chinese the tracking is 0 (`:lang(zh)`), since letter
+spacing pulls characters apart. Inputs stay at 16px or larger (iOS Safari
 zooms below that).
 
 ## Components
@@ -95,6 +96,11 @@ zooms below that).
 - **Highlights rows**: big condensed time, status line, and a
   court-green play tile with a ball-yellow triangle. Pending rows are
   dashed and quiet. No invented thumbnails.
+- **Share tiles**: 56px, 14px radius, `surface` fill with a hairline;
+  the platform logo keeps its own colour (black logos use text colour).
+  The tiles stay quieter than the video.
+- **Feedback**: a text button at the end of the footer, never a floating
+  button over the share grid (it covered a tile on phones).
 - **Tab bar**: three equal tabs; active = court text plus a 3px court bar
   on top. No raised centre button.
 - **Panels** (`.panel`): account sections; title is a section label.
