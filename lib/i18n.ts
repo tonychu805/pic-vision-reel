@@ -252,6 +252,7 @@ const en = {
   vWideVersion: 'Wide version',
   vWideDetail: '16:9, the whole court',
   vWideView: 'Wide view',
+  vVerticalView: 'Vertical view',
   vClose: 'Close',
 }
 
@@ -470,6 +471,7 @@ const zhTW: Record<StringKey, string> = {
   vWideVersion: '橫式版本',
   vWideDetail: '16:9，完整球場',
   vWideView: '橫式觀看',
+  vVerticalView: '直式觀看',
   vClose: '關閉',
 }
 
