@@ -30,7 +30,6 @@ export default async function ReelSharePage({ params }: { params: Promise<{ shar
   return (
     <>
       <link rel="preconnect" href={cdnOrigin} crossOrigin="anonymous" />
-      <link rel="preload" as="fetch" href={feed[0].videoUrl} crossOrigin="anonymous" />
       <VerticalShareClient
         shareId={shareId}
         reels={reels.filter((r) => r.kind === 'rally')}

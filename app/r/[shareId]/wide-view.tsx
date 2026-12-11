@@ -26,20 +26,22 @@ export default async function WideView({ shareId, reels, addresses, countOpen = 
 
   const first = reels[0]
 
-  // Rendered here (server component) instead of inside the client
-  // component so this hint hits <head> before any client JS has even
-  // downloaded, not just before the client's useEffect runs -- covers the
-  // first (most likely to be watched/shared first) slide specifically.
-  // The client component then fetches the on-screen slide, the next one and
-  // then the other rally clips as Blobs (lib/loadWindow.ts), so share tiles can call navigator.share()
+  // Rendered here (server component) so the connection to the video host
+  // opens before any client JS has downloaded. The client component then
+  // fetches the on-screen slide, the next one and then the other rally clips
+  // as Blobs (lib/loadWindow.ts), so share tiles can call navigator.share()
   // synchronously off the tap -- an awaited fetch mid-gesture silently
   // misses Safari's activation window.
+  //
+  // No <link rel="preload" as="fetch"> for the first clip (removed
+  // 2026-12-11): Chromium hands that preloaded response to the client's
+  // fetch, and reading its body then fails ("Failed to fetch"), so the first
+  // clip always showed "有影片無法載入". Measured on a production page.
   const cdnOrigin = new URL(slides[0].videoUrl).origin
 
   return (
     <>
       <link rel="preconnect" href={cdnOrigin} crossOrigin="anonymous" />
-      <link rel="preload" as="fetch" href={slides[0].videoUrl} crossOrigin="anonymous" />
       <ReelShareClient
         shareId={shareId}
         countOpen={countOpen}
