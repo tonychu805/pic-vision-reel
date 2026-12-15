@@ -36,6 +36,8 @@ export type ShareReel = {
   // Session time of the clip (console migration 20261205130000 adds clip_start_sec); before it, ranking uses raw scores.
   part_offset_sec?: number | null
   clip_start_sec?: number | null
+  // The database's rank (console migration 20261216130000: early weight and serve set-up); lib/mergeParts.ts rankOf.
+  rank_score?: number | null
   badge?: string | null
   // When the rally's play began ("20:14"); null when unknown.
   play_time?: string | null

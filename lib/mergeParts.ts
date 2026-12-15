@@ -31,6 +31,7 @@ export type PartReel = {
   badge?: string | null
   part_offset_sec?: number | null
   clip_start_sec?: number | null
+  rank_score?: number | null
 }
 
 const scoreOf = (r: PartReel) => (r.score === null || r.score === undefined || r.score === '' ? NaN : Number(r.score))
@@ -45,7 +46,12 @@ export const MAX_RALLIES = 10
 export const EARLY_WEIGHT = 0.7
 export const EARLY_SEC = 25 * 60
 
+// The database ranks each clip (console SQL reel_rank_score, migration
+// 20261216130000): the early weight above, plus x0.7 for a clip without a
+// serve set-up (warm-ups, drills, lessons). Its rank_score is used when
+// present; the local early weight covers a database without it.
 export function rankOf(r: PartReel): number {
+  if (typeof r.rank_score === 'number' && Number.isFinite(r.rank_score)) return r.rank_score
   const t = Number(r.part_offset_sec ?? NaN) + Number(r.clip_start_sec ?? NaN)
   const w = Number.isFinite(t) ? EARLY_WEIGHT + (1 - EARLY_WEIGHT) * Math.min(Math.max(t, 0) / EARLY_SEC, 1) : 1
   return scoreOf(r) * w

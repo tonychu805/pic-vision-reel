@@ -106,3 +106,11 @@ test('early in the session a clip needs a higher score to make the page', () => 
   assert.equal(rankOf(at('half', 1, EARLY_SEC / 2, 100)), 85)
   assert.equal(rankOf({ kind: 'rally', rally_rank: 1, part_index: 1, score: 80 }), 80, 'no session time: raw score')
 })
+
+test('the database rank wins when present: a high score without a serve set-up drops below set-up clips', () => {
+  const setUp = Array.from({ length: 10 }, (_, i) => ({ id: `s${i}`, kind: 'rally', rally_rank: 1, part_index: 2, score: 70 + i, rank_score: 70 + i }))
+  const warmUp = { id: 'warm', kind: 'rally', rally_rank: 1, part_index: 1, score: 90, rank_score: 63 }
+  assert.equal(rankOf(warmUp), 63)
+  assert.equal(mergeParts([warmUp, ...setUp]).some((r) => r.id === 'warm'), false, 'ranks as 63, below ten set-up clips')
+  assert.equal(rankOf({ kind: 'rally', rally_rank: 1, part_index: 1, score: 80, rank_score: null }), 80, 'no database rank: local rule')
+})
