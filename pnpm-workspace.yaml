@@ -6,6 +6,10 @@ minimumReleaseAgeExclude:
   - next
 # Security floors (2026-11-16 scan): a deep copy inside next's build tooling
 # (styled-jsx > @babel/core) stayed on releases with known advisories.
+# 2026-12-18 scan: next > sharp and styled-jsx > @babel/core pull semver below
+# the ReDoS fix (GHSA-rfgr-cjwv-66j6).
 overrides:
   browserslist@<4.28.7: '>=4.28.7'
   baseline-browser-mapping@<2.11.0: '>=2.11.0'
+  'semver@>=6.0.0 <6.3.2': ^6.3.2
+  'semver@>=7.0.0 <7.8.6': ^7.8.6
